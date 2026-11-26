@@ -1,38 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WhatsApp PWA - Mensagens e Agendamento</title>
-    
-    <!-- PWA Meta Tags -->
-    <meta name="description" content="Aplicação PWA para envio de mensagens e agendamento via WhatsApp" />
+    <title>WhatsApp PWA</title>
+
+    <meta name="description" content="Aplicação PWA para envio de mensagens via WhatsApp" />
     <meta name="theme-color" content="#25D366" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="WhatsApp PWA" />
-    
-    <!-- Manifest -->
+
     <link rel="manifest" href="/manifest.json" />
-    
-    <!-- Apple Touch Icons -->
-    <link rel="apple-touch-icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    
-    <!-- Service Worker Registration -->
+
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js')
-            .then((registration) => {
-              console.log('SW registrado com sucesso: ', registration);
-            })
-            .catch((registrationError) => {
-              console.log('SW falhou ao registrar: ', registrationError);
+          navigator.serviceWorker
+            .register('/sw.js', { scope: '/', updateViaCache: 'none' })
+            .catch((error) => {
+              console.error('Falha ao registrar o service worker', error);
             });
         });
       }
