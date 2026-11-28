@@ -11,16 +11,16 @@ export function App() {
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
             <MessageCircle className="w-12 h-12 text-whatsapp-green mr-2" />
-            <h1 className="text-2xl font-bold text-whatsapp-dark">WhatsApp PWA</h1>
+            <h1 className="text-2xl font-bold text-whatsapp-dark">Zap Direto</h1>
           </div>
-          <p className="text-gray-600">Send a message to a phone number</p>
+          <p className="text-gray-600">Envie mensagens pelo WhatsApp sem salvar o contato</p>
         </div>
 
         <Card className="border-whatsapp-green/20">
           <CardHeader>
-            <CardTitle className="text-whatsapp-dark">Add a number</CardTitle>
+            <CardTitle className="text-whatsapp-dark">Adicionar número</CardTitle>
             <CardDescription>
-              Enter a phone number to send a WhatsApp message
+              Informe um número de telefone para enviar uma mensagem pelo WhatsApp
             </CardDescription>
           </CardHeader>
           <CardContent>

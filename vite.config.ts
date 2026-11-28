@@ -27,7 +27,6 @@ export default defineConfig({
         "src/components/ui/input/input.tsx",
         "src/components/ui/label/label.tsx",
         "src/components/ui/select/select.tsx",
-        "public/sw.js",
       ],
       thresholds: {
         lines: 100,

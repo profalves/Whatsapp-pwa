@@ -1,6 +1,6 @@
-# WhatsApp PWA
+# Zap Direto
 
-WhatsApp PWA is a small installable web app for starting a WhatsApp chat from a phone number. You pick a country code, type the number, and optionally write a message. The app opens [WhatsApp’s click-to-chat link](https://faq.whatsapp.com/5913398998672934) (`https://wa.me/...`) with that text filled in. You confirm the send inside WhatsApp.
+Zap Direto is a small installable web app for starting a WhatsApp chat from a phone number. You pick a country code, type the number, and optionally write a message. The app opens [WhatsApp’s click-to-chat link](https://faq.whatsapp.com/5913398998672934) (`https://wa.me/...`) with that text filled in. You confirm the send inside WhatsApp.
 
 It does not use the WhatsApp Business API, and it does not send messages on its own. It is not affiliated with WhatsApp or Meta.
 

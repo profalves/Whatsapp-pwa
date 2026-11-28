@@ -7,10 +7,18 @@ describe("App", () => {
     render(<App />);
 
     expect(
-      screen.getByRole("heading", { name: "WhatsApp PWA" })
+      screen.getByRole("heading", { name: "Zap Direto" })
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Send a message to a phone number")
+      screen.getByText("Envie mensagens pelo WhatsApp sem salvar o contato")
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Adicionar número")
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Informe um número de telefone para enviar uma mensagem pelo WhatsApp"
+      )
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /send via whatsapp/i })

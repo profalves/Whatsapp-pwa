@@ -1,15 +1,15 @@
 {
-  "name": "whatsapp-pwa",
+  "name": "zap-direto",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint .",
+    "lint": "eslint . --fix",
     "preview": "vite preview",
-    "type-check": "tsc --noEmit",
-    "type-check:watch": "tsc --noEmit --watch",
+    "types-check": "tsc --noEmit",
+    "types-check:watch": "tsc --noEmit --watch",
     "coverage": "vitest run --coverage",
     "test": "vitest run",
     "test:watch": "vitest"

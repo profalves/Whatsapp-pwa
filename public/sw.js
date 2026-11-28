@@ -1,4 +1,4 @@
-const CACHE_NAME = "whatsapp-pwa-v2";
+const CACHE_NAME = "zap-direto-v2";
 const APP_SHELL = [
   "/",
   "/manifest.json",

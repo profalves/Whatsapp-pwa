@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "WhatsApp PWA",
-  "short_name": "WhatsApp PWA",
+  "name": "Zap Direto",
+  "short_name": "Zap Direto",
   "description": "Start a WhatsApp chat from a phone number",
   "start_url": "/",
   "scope": "/",
