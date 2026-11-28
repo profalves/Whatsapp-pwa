@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WhatsApp PWA</title>
 
-    <meta name="description" content="Aplicação PWA para envio de mensagens via WhatsApp" />
+    <meta name="description" content="Start a WhatsApp chat from a phone number" />
     <meta name="theme-color" content="#25D366" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -27,7 +27,7 @@
           navigator.serviceWorker
             .register('/sw.js', { scope: '/', updateViaCache: 'none' })
             .catch((error) => {
-              console.error('Falha ao registrar o service worker', error);
+              console.error('Failed to register the service worker', error);
             });
         });
       }

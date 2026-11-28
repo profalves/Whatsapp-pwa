@@ -58,7 +58,7 @@ self.addEventListener("fetch", (event) => {
           const shell = await caches.match("/");
           if (shell) return shell;
         }
-        return new Response("Sem conexão", {
+        return new Response("No connection", {
           status: 503,
           headers: { "Content-Type": "text/plain; charset=utf-8" },
         });

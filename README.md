@@ -4,15 +4,13 @@ WhatsApp PWA is a small installable web app for starting a WhatsApp chat from a 
 
 It does not use the WhatsApp Business API, and it does not send messages on its own. It is not affiliated with WhatsApp or Meta.
 
-The interface is in Portuguese. This document is in English.
-
 ## Usage
 
 1. Open the app in a browser.
 2. Choose a country code. Brazil (`+55`) is the default. Brazilian numbers are formatted as you type and must have 10 or 11 digits. Other countries need at least 7 digits.
 3. Enter the phone number without the country code.
 4. Add a message if you want one. The message is optional and can be up to 1,000 characters.
-5. Choose **Enviar via WhatsApp**.
+5. Choose **Send via WhatsApp**.
 
 The app builds a link such as:
 
@@ -63,7 +61,7 @@ If install fails because your npm config points at a private registry, install f
 pnpm install --registry https://registry.npmjs.org/
 ```
 
-Other scripts:
+Scripts:
 
 | Script | Purpose |
 | --- | --- |
@@ -71,6 +69,10 @@ Other scripts:
 | `pnpm build` | Build the static app into `dist/` |
 | `pnpm preview` | Serve the production build locally |
 | `pnpm lint` | Run ESLint |
+| `pnpm coverage` | Run the unit tests once and require 100% coverage |
+| `pnpm test:watch` | Re-run the unit tests as you edit |
+
+Unit tests use Vitest and Testing Library in jsdom. `pnpm coverage` checks lines, statements, functions, and branches for the app code and `public/sw.js`. The HTML report is written to `coverage/`. Both `dist/` and `coverage/` are gitignored; create them by running the scripts above.
 
 The production build is a static site. Host `dist/` on any static host that serves `/manifest.json`, `/sw.js`, and the PNG icons from the site root. The service worker registers at `/sw.js` and caches the app shell for a later offline open. Sending a message still needs a network connection so WhatsApp can open.
 
@@ -99,7 +101,7 @@ The production build is a static site. Host `dist/` on any static host that serv
    git checkout -b your-change-name
    ```
 
-5. Install dependencies and make the change. Run `pnpm lint` before you push. For UI changes, check the flow in the browser with `pnpm dev`.
+5. Install dependencies and make the change. Run `pnpm lint` and `pnpm coverage` before you push. For UI changes, check the flow in the browser with `pnpm dev`.
 6. Commit and push the branch to your fork.
 
    ```bash
@@ -113,15 +115,26 @@ Keep pull requests focused on one change. The repository does not include a lice
 ## Project layout
 
 ```text
-index.html                 App shell, manifest link, service worker registration
-public/manifest.json       PWA name, icons, display mode
-public/sw.js               Service worker
-public/icon-*.png          Home-screen icons
-src/App.tsx                Page layout
-src/components/AddNumberForm.tsx
-                           Country code, number, message, and wa.me link
+index.html                          App shell, manifest link, service worker registration
+public/manifest.json                PWA name, icons, display mode
+public/sw.js                        Service worker
+public/favicon-32.png               Browser tab icon
+public/apple-touch-icon.png         Apple touch icon
+public/icon-192.png                 Android launcher icon, 192 px
+public/icon-512.png                 Android launcher icon, 512 px
+public/icon-192-maskable.png        Maskable launcher icon, 192 px
+public/icon-512-maskable.png        Maskable launcher icon, 512 px
+src/main.tsx                        React entry
+src/components/App/                 Page layout and styles
+src/components/AddNumberForm/       Country code, number, message, and wa.me link
+src/components/ui/                  button, card, input, label, and select
+src/lib/utils.ts                    Class name helper used by the UI components
+src/test/setup.ts                   Vitest setup
+vite.config.ts                      Vite, the `@/` alias, and the coverage gate
 ```
+
+Tests sit next to the code they cover (`*.test.tsx`, `src/lib/utils.test.js`, and `src/sw.test.js`). The `@/` import alias maps to `src/` in `tsconfig.json` and in `vite.config.ts`.
 
 ## Stack
 
-React 19, TypeScript, Vite 6, and Tailwind CSS 4. UI primitives come from Radix. Feedback toasts come from Sonner.
+React 19, TypeScript, Vite 6, Tailwind CSS 4, and Vitest. The form uses Radix for the label and the country select, Lucide for icons, and Sonner for toasts.
